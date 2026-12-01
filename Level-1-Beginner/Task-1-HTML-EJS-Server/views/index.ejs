@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <span class="badge">Cognifyz Technologies &bull; Level 1 Task 1</span>
+      <h1>HTML Structure &amp; Server-Side Rendering (EJS)</h1>
+      <p>Submit this form to generate a dynamic HTML response on the Express server.</p>
+    </header>
+
+    <section class="card">
+      <% if (error) { %>
+        <div class="alert-error"><%= error %></div>
+      <% } %>
+
+      <form action="/submit" method="POST" class="form-grid">
+        <div class="field">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" name="name" value="<%= formData.name || '' %>" placeholder="Enter your full name" required />
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" name="email" value="<%= formData.email || '' %>" placeholder="you@example.com" required />
+        </div>
+
+        <div class="field">
+          <label for="track">Internship Track *</label>
+          <select id="track" name="track" required>
+            <option value="">-- Choose a track --</option>
+            <option value="Full Stack Development" <%= formData.track === 'Full Stack Development' ? 'selected' : '' %>>Full Stack Development</option>
+            <option value="Frontend Development" <%= formData.track === 'Frontend Development' ? 'selected' : '' %>>Frontend Development</option>
+            <option value="Backend Development" <%= formData.track === 'Backend Development' ? 'selected' : '' %>>Backend Development</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">About Your Goal</label>
+          <textarea id="message" name="message" rows="3" placeholder="Tell us what you want to build..."><%= formData.message || '' %></textarea>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Submit to Server</button>
+          <button type="reset" class="btn-secondary">Clear</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Recent Server-Rendered Submissions (<%= submissions.length %>)</h2>
+      <% if (submissions.length === 0) { %>
+        <p class="muted">No submissions yet. Submit the form above to see EJS render them dynamically.</p>
+      <% } else { %>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Track</th>
+                <th>Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% submissions.forEach((item) => { %>
+                <tr>
+                  <td><%= item.id %></td>
+                  <td><%= item.name %></td>
+                  <td><%= item.email %></td>
+                  <td><%= item.track %></td>
+                  <td><%= item.submittedAt %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

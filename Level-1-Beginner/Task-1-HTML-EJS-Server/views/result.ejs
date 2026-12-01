@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title %></title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="card">
+      <div class="alert-success">
+        Form submitted successfully! This page was dynamically rendered by <strong>EJS</strong> on the Express server.
+      </div>
+      <h1>Submission Details (#<%= record.id %>)</h1>
+      <dl class="details-list">
+        <dt>Full Name</dt>
+        <dd><%= record.name %></dd>
+        <dt>Email Address</dt>
+        <dd><%= record.email %></dd>
+        <dt>Internship Track</dt>
+        <dd><%= record.track %></dd>
+        <dt>Notes</dt>
+        <dd><%= record.message %></dd>
+        <dt>Submitted At</dt>
+        <dd><%= record.submittedAt %></dd>
+        <dt>Total Submissions</dt>
+        <dd><%= totalCount %></dd>
+      </dl>
+      <div class="actions">
+        <a href="/" class="btn-primary link-btn">Back to Form</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

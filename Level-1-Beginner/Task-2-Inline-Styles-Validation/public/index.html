@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Technologies | User Registration</title>
+  <!-- External stylesheet for responsive media queries, hover/focus states, and validation classes -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body style="margin: 0; padding: 24px 16px; min-height: 100vh; background: linear-gradient(135deg, #eef4ff 0%, #f8fafc 55%, #e6f4f1 100%); font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; color: #1e293b; box-sizing: border-box;">
+
+  <!-- Main Centered Page Wrapper -->
+  <main style="max-width: 640px; margin: 0 auto;">
+
+    <!-- Branded Cognifyz-Inspired Header Banner (Inline Styled) -->
+    <header style="text-align: center; margin-bottom: 20px;">
+      <div style="display: inline-block; background-color: #dbeafe; color: #1d4ed8; font-size: 12px; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; padding: 6px 14px; border-radius: 999px; border: 1px solid #bfdbfe; margin-bottom: 10px;">
+        Cognifyz Technologies &bull; Level 1 Task 2
+      </div>
+      <h1 style="margin: 0 0 6px 0; font-size: 28px; font-weight: 700; color: #0f172a;">
+        User Registration Portal
+      </h1>
+      <p style="margin: 0; font-size: 14px; color: #475569;">
+        Complete the form below. Both client-side and Express server-side validation are active.
+      </p>
+    </header>
+
+    <!-- Registered User Counter Pill (Inline Styled) -->
+    <section aria-label="Registration Statistics" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 18px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);">
+      <span style="font-size: 14px; font-weight: 600; color: #334155;">
+        Active Session Registrations
+      </span>
+      <span style="background-color: #eff6ff; color: #1d4ed8; border: 1px solid #bfdbfe; padding: 5px 14px; border-radius: 999px; font-size: 14px; font-weight: 700;">
+        Total Registered Users: <span id="userCount">0</span>
+      </span>
+    </section>
+
+    <!-- Main Centered Registration Card (Inline Styled) -->
+    <section style="background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 28px 26px; box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);">
+
+      <!-- Status Alert Banner (Hidden by default, shown by JS for success or error feedback) -->
+      <div id="statusBanner" role="alert" aria-live="polite" style="display: none; padding: 12px 16px; border-radius: 10px; margin-bottom: 20px; font-size: 14px; font-weight: 500; line-height: 1.4;"></div>
+
+      <!-- Registration Form (novalidate allows custom JS validation messages instead of browser popups) -->
+      <form id="registrationForm" novalidate>
+
+        <!-- Full Name -->
+        <div style="margin-bottom: 16px;">
+          <label for="fullName" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+            Full Name <span style="color: #dc2626;">*</span>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="e.g., Priya Sharma"
+            autocomplete="name"
+            required
+            style="width: 100%; box-sizing: border-box; padding: 11px 14px; font-size: 14px; color: #0f172a; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;"
+          />
+          <small id="fullNameError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+        </div>
+
+        <!-- Email Address -->
+        <div style="margin-bottom: 16px;">
+          <label for="email" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+            Email Address <span style="color: #dc2626;">*</span>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="e.g., priya.sharma@example.com"
+            autocomplete="email"
+            required
+            style="width: 100%; box-sizing: border-box; padding: 11px 14px; font-size: 14px; color: #0f172a; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;"
+          />
+          <small id="emailError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+        </div>
+
+        <!-- Two-Column Row for Phone Number and Age -->
+        <div class="form-row" style="display: flex; gap: 16px; margin-bottom: 16px;">
+          <!-- Phone Number -->
+          <div style="flex: 2; min-width: 0;">
+            <label for="phone" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+              Phone Number <span style="color: #dc2626;">*</span>
+            </label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="10-digit number (e.g., 9876543210)"
+              maxlength="14"
+              autocomplete="tel"
+              required
+              style="width: 100%; box-sizing: border-box; padding: 11px 14px; font-size: 14px; color: #0f172a; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;"
+            />
+            <small id="phoneError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+          </div>
+
+          <!-- Age -->
+          <div style="flex: 1; min-width: 0;">
+            <label for="age" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+              Age <span style="color: #dc2626;">*</span>
+            </label>
+            <input
+              type="number"
+              id="age"
+              name="age"
+              placeholder="13 - 120"
+              min="13"
+              max="120"
+              required
+              style="width: 100%; box-sizing: border-box; padding: 11px 14px; font-size: 14px; color: #0f172a; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;"
+            />
+            <small id="ageError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+          </div>
+        </div>
+
+        <!-- Gender Selection -->
+        <div style="margin-bottom: 16px;">
+          <span style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 8px;">
+            Gender <span style="color: #dc2626;">*</span>
+          </span>
+          <div class="gender-group" style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <label class="gender-option" style="flex: 1; min-width: 100px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; font-size: 14px; color: #334155; transition: border-color 0.2s, background-color 0.2s;">
+              <input type="radio" name="gender" value="Male" style="accent-color: #2563eb; cursor: pointer;" />
+              <span>Male</span>
+            </label>
+            <label class="gender-option" style="flex: 1; min-width: 100px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; font-size: 14px; color: #334155; transition: border-color 0.2s, background-color 0.2s;">
+              <input type="radio" name="gender" value="Female" style="accent-color: #2563eb; cursor: pointer;" />
+              <span>Female</span>
+            </label>
+            <label class="gender-option" style="flex: 1; min-width: 100px; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; font-size: 14px; color: #334155; transition: border-color 0.2s, background-color 0.2s;">
+              <input type="radio" name="gender" value="Other" style="accent-color: #2563eb; cursor: pointer;" />
+              <span>Other</span>
+            </label>
+          </div>
+          <small id="genderError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+        </div>
+
+        <!-- Password with Show/Hide Button & Strength Meter -->
+        <div style="margin-bottom: 16px;">
+          <label for="password" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+            Password <span style="color: #dc2626;">*</span>
+          </label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="Min 8 chars, upper, lower, number & symbol"
+              autocomplete="new-password"
+              required
+              style="width: 100%; box-sizing: border-box; padding: 11px 72px 11px 14px; font-size: 14px; color: #0f172a; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;"
+            />
+            <button
+              type="button"
+              id="togglePassword"
+              class="toggle-btn"
+              aria-label="Show password"
+              style="position: absolute; right: 8px; background-color: #e2e8f0; color: #334155; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.2s;"
+            >
+              Show
+            </button>
+          </div>
+
+          <!-- Password Strength Bar -->
+          <div style="margin-top: 8px;">
+            <div style="width: 100%; height: 6px; background-color: #e2e8f0; border-radius: 999px; overflow: hidden;">
+              <div id="strengthBar" style="width: 0%; height: 100%; background-color: #94a3b8; border-radius: 999px; transition: width 0.25s ease, background-color 0.25s ease;"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+              <small id="strengthText" style="font-size: 12px; font-weight: 600; color: #64748b;">Password strength: Not entered</small>
+            </div>
+          </div>
+          <small id="passwordError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+        </div>
+
+        <!-- Confirm Password with Show/Hide Button -->
+        <div style="margin-bottom: 22px;">
+          <label for="confirmPassword" style="display: block; font-size: 14px; font-weight: 600; color: #1e293b; margin-bottom: 6px;">
+            Confirm Password <span style="color: #dc2626;">*</span>
+          </label>
+          <div style="position: relative; display: flex; align-items: center;">
+            <input
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              required
+              style="width: 100%; box-sizing: border-box; padding: 11px 72px 11px 14px; font-size: 14px; color: #0f172a; background-color: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; outline: none; transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;"
+            />
+            <button
+              type="button"
+              id="toggleConfirmPassword"
+              class="toggle-btn"
+              aria-label="Show confirm password"
+              style="position: absolute; right: 8px; background-color: #e2e8f0; color: #334155; border: none; border-radius: 6px; padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; transition: background-color 0.2s;"
+            >
+              Show
+            </button>
+          </div>
+          <small id="confirmPasswordError" class="error-text" style="display: block; min-height: 16px; margin-top: 4px; font-size: 12px; color: #dc2626;"></small>
+        </div>
+
+        <!-- Action Buttons: Submit and Reset -->
+        <div class="button-row" style="display: flex; gap: 12px;">
+          <button
+            type="submit"
+            id="submitBtn"
+            class="btn-primary"
+            style="flex: 2; padding: 12px 18px; font-size: 15px; font-weight: 600; color: #ffffff; background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%); border: none; border-radius: 10px; cursor: pointer; transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;"
+          >
+            Register Now
+          </button>
+          <button
+            type="reset"
+            id="resetBtn"
+            class="btn-secondary"
+            style="flex: 1; padding: 12px 18px; font-size: 15px; font-weight: 600; color: #334155; background-color: #f1f5f9; border: 1.5px solid #cbd5e1; border-radius: 10px; cursor: pointer; transition: background-color 0.2s ease, border-color 0.2s ease;"
+          >
+            Reset
+          </button>
+        </div>
+
+      </form>
+    </section>
+
+    <!-- Temporarily Stored Users List (Fetched from GET /users) -->
+    <section style="margin-top: 20px; background-color: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 20px 24px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+        <h2 style="margin: 0; font-size: 17px; font-weight: 700; color: #0f172a;">
+          Registered Users (Server Memory)
+        </h2>
+        <button
+          type="button"
+          id="refreshUsersBtn"
+          class="btn-secondary"
+          style="padding: 6px 12px; font-size: 12px; font-weight: 600; color: #1d4ed8; background-color: #eff6ff; border: 1px solid #bfdbfe; border-radius: 8px; cursor: pointer;"
+        >
+          Refresh List
+        </button>
+      </div>
+      <div id="usersListContainer" style="font-size: 13px; color: #64748b;">
+        No users registered yet. Submit the form above to add a user.
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

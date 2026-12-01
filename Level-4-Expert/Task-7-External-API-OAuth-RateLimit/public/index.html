@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Task 7 | OAuth 2.0, External APIs & Rate Limiting</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="pill">Cognifyz Technologies &bull; Level 4 Task 7</span>
+      <h1>External APIs, OAuth 2.0 (PKCE) &amp; Rate Limiting</h1>
+      <p>Test OAuth token exchange, live Open-Meteo / GitHub APIs, and sliding-window rate limits.</p>
+    </header>
+
+    <div class="grid-2">
+      <!-- Panel 1: OAuth 2.0 Flow -->
+      <section class="card">
+        <h2>1. OAuth 2.0 (PKCE) Authentication Flow</h2>
+        <p class="muted">Runs Authorization Code + SHA-256 PKCE verification against <code>/oauth/*</code>.</p>
+        <input id="oauthUser" type="text" value="cognifyz-intern" placeholder="Username" />
+        <button id="runOauthBtn" class="btn-primary">Run OAuth 2.0 PKCE Flow</button>
+        <pre id="oauthOutput" class="output">Click button to execute OAuth flow...</pre>
+      </section>
+
+      <!-- Panel 2: Rate Limiter Tester -->
+      <section class="card">
+        <h2>2. Rate Limiting Monitor (10 req / 30s)</h2>
+        <p class="muted">Inspects <code>X-RateLimit-*</code> headers and triggers <code>429</code> on burst.</p>
+        <div class="btn-row">
+          <button id="pingBtn" class="btn-dark">Single Ping</button>
+          <button id="burstBtn" class="btn-warn">Burst 12 Requests</button>
+        </div>
+        <pre id="rateOutput" class="output">Waiting for test...</pre>
+      </section>
+
+      <!-- Panel 3: Weather External API -->
+      <section class="card">
+        <h2>3. Open-Meteo Weather API</h2>
+        <div class="inline-row">
+          <input id="cityInput" type="text" value="Chennai" placeholder="Enter city name" />
+          <button id="weatherBtn" class="btn-primary">Fetch Weather</button>
+        </div>
+        <pre id="weatherOutput" class="output">Enter a city and click Fetch Weather...</pre>
+      </section>
+
+      <!-- Panel 4: GitHub External API -->
+      <section class="card">
+        <h2>4. GitHub Users External API</h2>
+        <div class="inline-row">
+          <input id="ghInput" type="text" value="octocat" placeholder="GitHub username" />
+          <button id="ghBtn" class="btn-dark">Fetch Profile</button>
+        </div>
+        <pre id="ghOutput" class="output">Enter a username and click Fetch Profile...</pre>
+      </section>
+    </div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

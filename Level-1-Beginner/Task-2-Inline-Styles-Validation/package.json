@@ -1,0 +1,21 @@
+{
+  "name": "cognifyz-task-2",
+  "version": "1.0.0",
+  "description": "Cognifyz Technologies Level 1 Task 2 - Interactive Registration Form with Inline Styles, Client-Side Interaction, and Express.js Server-Side Validation",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cognifyz",
+    "express",
+    "nodejs",
+    "registration-form",
+    "validation"
+  ],
+  "author": "Intern - Cognifyz Technologies",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

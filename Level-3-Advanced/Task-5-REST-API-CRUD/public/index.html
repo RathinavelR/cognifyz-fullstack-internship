@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Task 5 | RESTful API CRUD</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="pill">Cognifyz Technologies &bull; Level 3 Task 5</span>
+      <h1>RESTful API &amp; CRUD Workspace</h1>
+      <p>Create, Read, Update, and Delete tasks through Express REST endpoints (<code>/api/items</code>).</p>
+    </header>
+
+    <section class="card">
+      <h2 id="formHeading">Add New Task</h2>
+      <div id="apiMessage" class="alert hidden"></div>
+      <form id="itemForm" class="grid-form">
+        <input type="hidden" id="editId" />
+        <input type="text" id="title" placeholder="Task title (e.g., Build User Profile API)" required />
+        <input type="text" id="category" placeholder="Category (e.g., Backend)" value="Full Stack" />
+        <select id="priority">
+          <option value="Low">Low Priority</option>
+          <option value="Medium" selected>Medium Priority</option>
+          <option value="High">High Priority</option>
+        </select>
+        <select id="status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Completed">Completed</option>
+        </select>
+        <div class="btn-group">
+          <button type="submit" id="saveBtn" class="btn-primary">Create Item</button>
+          <button type="button" id="cancelEditBtn" class="btn-secondary hidden">Cancel Edit</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <h2>Tasks (<span id="itemCount">0</span>)</h2>
+        <div class="filters">
+          <input type="search" id="searchBox" placeholder="Search tasks..." />
+          <select id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+          </select>
+        </div>
+      </div>
+      <div id="itemsList" class="items-list"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

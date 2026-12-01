@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Task 6 | Database & User Authentication</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="badge">Cognifyz Technologies &bull; Level 3 Task 6</span>
+      <h1>SQLite Database &amp; Authenticated Workspace</h1>
+      <p>Persistent SQLite storage with salted password hashing and protected Bearer token endpoints.</p>
+    </header>
+
+    <div id="statusBox" class="alert hidden"></div>
+
+    <!-- Unauthenticated View -->
+    <section id="authSection" class="auth-grid">
+      <div class="card">
+        <h2>Create Account</h2>
+        <form id="registerForm">
+          <label>Full Name</label>
+          <input id="regName" type="text" required placeholder="Your full name" />
+          <label>Email</label>
+          <input id="regEmail" type="email" required placeholder="you@example.com" />
+          <label>Password (min 6 chars)</label>
+          <input id="regPassword" type="password" required minlength="6" placeholder="••••••" />
+          <button type="submit" class="btn-primary">Register</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Sign In</h2>
+        <form id="loginForm">
+          <label>Email</label>
+          <input id="loginEmail" type="email" required placeholder="you@example.com" />
+          <label>Password</label>
+          <input id="loginPassword" type="password" required placeholder="••••••" />
+          <button type="submit" class="btn-dark">Login</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboardSection" class="hidden">
+      <div class="card user-bar">
+        <div>
+          <strong id="welcomeUser">User</strong>
+          <div id="userEmail" class="muted"></div>
+        </div>
+        <button id="logoutBtn" class="btn-secondary">Logout</button>
+      </div>
+
+      <div class="card">
+        <h2>Add Protected Record (Saved to SQLite)</h2>
+        <form id="recordForm">
+          <label>Title</label>
+          <input id="recTitle" type="text" required placeholder="e.g., Internship Project Milestone" />
+          <label>Details</label>
+          <textarea id="recDetails" rows="3" required placeholder="Stored securely under your user ID..."></textarea>
+          <button type="submit" class="btn-primary">Save Record to Database</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Your Stored Records</h2>
+        <div id="recordsList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

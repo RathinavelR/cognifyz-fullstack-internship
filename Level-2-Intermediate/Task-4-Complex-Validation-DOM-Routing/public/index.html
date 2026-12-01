@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Task 4 | Complex Validation & Client-Side Routing</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">Cognifyz <span>Task 4 SPA</span></div>
+      <nav class="spa-nav" aria-label="Primary SPA Navigation">
+        <a href="#/register" class="nav-link" data-route="/register">Register</a>
+        <a href="#/directory" class="nav-link" data-route="/directory">Directory (<span id="navMemberCount">0</span>)</a>
+        <a href="#/insights" class="nav-link" data-route="/insights">Insights</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button">Dark Mode</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Route 1: Register & Live DOM Preview -->
+    <section id="view-register" class="route-view">
+      <div class="split-layout">
+        <div class="card">
+          <h1>Complex Form Validation</h1>
+          <p class="muted">Real-time rules, password checklist, and live DOM card updates.</p>
+          <div id="formBanner" class="banner hidden"></div>
+
+          <form id="memberForm" novalidate>
+            <div class="field">
+              <label for="username">Username *</label>
+              <input id="username" type="text" placeholder="4-20 chars (letters, numbers, _)" />
+              <small id="usernameErr" class="err"></small>
+            </div>
+
+            <div class="field">
+              <label for="fullName">Full Name *</label>
+              <input id="fullName" type="text" placeholder="e.g., Kavya Nair" />
+              <small id="fullNameErr" class="err"></small>
+            </div>
+
+            <div class="row-2">
+              <div class="field">
+                <label for="email">Email *</label>
+                <input id="email" type="email" placeholder="kavya@example.com" />
+                <small id="emailErr" class="err"></small>
+              </div>
+              <div class="field">
+                <label for="dob">Date of Birth *</label>
+                <input id="dob" type="date" />
+                <small id="dobErr" class="err"></small>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="role">Role</label>
+              <select id="role">
+                <option value="Full Stack Intern">Full Stack Intern</option>
+                <option value="Frontend Engineer">Frontend Engineer</option>
+                <option value="Backend Developer">Backend Developer</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="password">Password *</label>
+              <input id="password" type="password" placeholder="Create a strong password" />
+              <ul class="pwd-checklist" id="pwdChecklist">
+                <li id="chk-len">At least 8 characters</li>
+                <li id="chk-upper">Contains uppercase letter (A-Z)</li>
+                <li id="chk-lower">Contains lowercase letter (a-z)</li>
+                <li id="chk-num">Contains digit (0-9)</li>
+                <li id="chk-spec">Contains special symbol &amp; no spaces</li>
+              </ul>
+              <small id="passwordErr" class="err"></small>
+            </div>
+
+            <div class="field">
+              <label for="confirmPassword">Confirm Password *</label>
+              <input id="confirmPassword" type="password" placeholder="Re-enter password" />
+              <small id="confirmPasswordErr" class="err"></small>
+            </div>
+
+            <label class="checkbox-row">
+              <input id="acceptTerms" type="checkbox" />
+              <span>I agree to the internship code of conduct</span>
+            </label>
+            <small id="termsErr" class="err"></small>
+
+            <button type="submit" class="btn-primary">Create Profile</button>
+          </form>
+        </div>
+
+        <!-- Live Dynamic DOM Preview Card -->
+        <aside class="card preview-card">
+          <h2>Live Profile Preview</h2>
+          <p class="muted">Updates dynamically as you type:</p>
+          <div class="avatar-circle" id="previewAvatar">?</div>
+          <h3 id="previewName">Your Name</h3>
+          <p class="badge-role" id="previewRole">Full Stack Intern</p>
+          <p class="preview-meta">@<span id="previewUsername">username</span></p>
+          <p class="preview-meta" id="previewEmail">email@example.com</p>
+          <p class="preview-meta">Age: <span id="previewAge">--</span></p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Route 2: Dynamic Directory -->
+    <section id="view-directory" class="route-view hidden">
+      <div class="card">
+        <div class="dir-header">
+          <div>
+            <h1>Member Directory</h1>
+            <p class="muted">Filter dynamically without reloading the page.</p>
+          </div>
+          <input id="searchInput" type="search" placeholder="Search by name, username, or role..." class="search-box" />
+        </div>
+        <div id="directoryGrid" class="directory-grid"></div>
+      </div>
+    </section>
+
+    <!-- Route 3: Live Insights -->
+    <section id="view-insights" class="route-view hidden">
+      <div class="card">
+        <h1>Client-Side Routing &amp; Role Breakdown</h1>
+        <p class="muted">Computed dynamically from registered members in memory.</p>
+        <div id="insightsContent" class="insights-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,193 @@
+:root {
+  --bg: #f1f5f9;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --primary: #2563eb;
+}
+
+body.dark {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #3b82f6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
+}
+
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brand { font-weight: 800; font-size: 18px; }
+.brand span { color: var(--primary); font-weight: 600; }
+
+.spa-nav { display: flex; gap: 10px; }
+
+.nav-link {
+  text-decoration: none;
+  color: var(--muted);
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 8px;
+}
+
+.nav-link.active {
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--primary);
+}
+
+.theme-btn {
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.container { max-width: 1080px; margin: 24px auto; padding: 0 16px; }
+.hidden { display: none !important; }
+
+.split-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+}
+
+.muted { color: var(--muted); font-size: 14px; }
+.field { margin-bottom: 14px; }
+.field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+
+.field input, .field select, .search-box {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+}
+
+.row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+.err { display: block; min-height: 16px; color: #ef4444; font-size: 12px; margin-top: 3px; }
+
+.pwd-checklist {
+  list-style: none;
+  padding: 8px 12px;
+  margin: 8px 0 0;
+  background: var(--bg);
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.pwd-checklist li { color: var(--muted); margin: 3px 0; }
+.pwd-checklist li.passed { color: #16a34a; font-weight: 600; }
+.pwd-checklist li::before { content: '○ '; }
+.pwd-checklist li.passed::before { content: '✓ '; }
+
+.checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 13px; margin: 8px 0 4px; }
+
+.btn-primary {
+  width: 100%;
+  margin-top: 10px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.banner {
+  padding: 12px 14px;
+  border-radius: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+.banner.success { background: #dcfce7; color: #166534; }
+.banner.error { background: #fee2e2; color: #991b1b; }
+
+.preview-card { text-align: center; }
+.avatar-circle {
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 16px auto 12px;
+}
+.badge-role {
+  display: inline-block;
+  background: rgba(37, 99, 235, 0.14);
+  color: var(--primary);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+.preview-meta { font-size: 13px; color: var(--muted); margin: 6px 0; }
+
+.dir-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.search-box { max-width: 300px; }
+
+.directory-grid, .insights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.member-tile {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--bg);
+}
+
+@media (max-width: 768px) {
+  .split-layout, .row-2 { grid-template-columns: 1fr; }
+}

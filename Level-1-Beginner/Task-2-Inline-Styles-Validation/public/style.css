@@ -1,0 +1,131 @@
+/* ==========================================================================
+   Cognifyz Technologies - Level 1 Task 2
+   Supplementary CSS for Hover Effects, Focus Rings, Validation States,
+   and Responsive Mobile Layout (paired with inline styles in index.html)
+   ========================================================================== */
+
+/* Smooth focus and hover states for inputs */
+input[type="text"]:hover,
+input[type="email"]:hover,
+input[type="tel"]:hover,
+input[type="number"]:hover,
+input[type="password"]:hover {
+  border-color: #94a3b8 !important;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus,
+input[type="number"]:focus,
+input[type="password"]:focus {
+  border-color: #2563eb !important;
+  background-color: #ffffff !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15) !important;
+}
+
+/* Validation states applied dynamically by script.js */
+input.input-error {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+}
+
+input.input-valid {
+  border-color: #16a34a !important;
+  background-color: #f0fdf4 !important;
+}
+
+/* Hover effects for Gender options */
+.gender-option:hover {
+  border-color: #2563eb !important;
+  background-color: #eff6ff !important;
+}
+
+/* Hover effects for Show/Hide password toggle buttons */
+.toggle-btn:hover {
+  background-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* Hover and active effects for Submit and Reset buttons */
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.28);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.65;
+  cursor: not-allowed !important;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-secondary:hover {
+  background-color: #e2e8f0 !important;
+  border-color: #94a3b8 !important;
+}
+
+/* Status Banner Variants */
+.status-success {
+  display: block !important;
+  background-color: #ecfdf5 !important;
+  color: #065f46 !important;
+  border: 1px solid #a7f3d0 !important;
+}
+
+.status-error {
+  display: block !important;
+  background-color: #fef2f2 !important;
+  color: #991b1b !important;
+  border: 1px solid #fecaca !important;
+}
+
+/* Registered user table / card styling */
+.users-table-wrapper {
+  overflow-x: auto;
+}
+
+.users-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.users-table th {
+  background-color: #f1f5f9;
+  color: #334155;
+  font-weight: 600;
+  padding: 10px 12px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.users-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  color: #1e293b;
+}
+
+.users-table tr:hover td {
+  background-color: #f8fafc;
+}
+
+/* Responsive Adjustments for Mobile Screens */
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .button-row {
+    flex-direction: column !important;
+  }
+
+  .gender-group {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+}

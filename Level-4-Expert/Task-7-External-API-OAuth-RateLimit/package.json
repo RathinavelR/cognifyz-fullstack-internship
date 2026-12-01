@@ -1,0 +1,12 @@
+{
+  "name": "cognifyz-task-7",
+  "version": "1.0.0",
+  "description": "Cognifyz Level 4 Task 7 - OAuth 2.0 Flow, External API Integration, and Rate Limiting",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognifyz Task 8 | Middleware, Task Queue & Caching</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <span class="pill">Cognifyz Technologies &bull; Level 4 Task 8</span>
+      <h1>Advanced Server Middleware, Job Queue &amp; Caching</h1>
+      <p>Enqueue asynchronous background jobs, benchmark TTL cache hits vs misses, and inspect middleware logs.</p>
+    </header>
+
+    <div class="grid-2">
+      <!-- Server-Side Caching Panel -->
+      <section class="card">
+        <h2>1. Server-Side TTL Cache (15s TTL)</h2>
+        <p class="muted">First request takes ~250ms (<code>MISS</code>); subsequent requests return instantly (<code>HIT</code>).</p>
+        <div class="btn-row">
+          <button id="fetchAnalyticsBtn" class="btn-primary">Fetch Analytics</button>
+          <button id="clearCacheBtn" class="btn-danger">Clear Cache</button>
+        </div>
+        <pre id="cacheOutput" class="output">Click "Fetch Analytics" to test caching...</pre>
+      </section>
+
+      <!-- Background Task Queue Panel -->
+      <section class="card">
+        <h2>2. Background Job Queue</h2>
+        <p class="muted">Jobs run asynchronously via <code>TaskQueue</code> (<code>202 Accepted</code>).</p>
+        <div class="btn-row">
+          <select id="jobType">
+            <option value="send-welcome-email">Send Welcome Email</option>
+            <option value="generate-pdf-report">Generate PDF Report</option>
+            <option value="sync-analytics">Sync Analytics Batch</option>
+          </select>
+          <input id="jobTarget" type="text" value="intern@cognifyz.com" placeholder="Target" />
+          <button id="enqueueBtn" class="btn-dark">Enqueue Job</button>
+        </div>
+        <div id="jobsList" class="jobs-list">No jobs queued yet.</div>
+      </section>
+    </div>
+
+    <!-- Middleware Logs Panel -->
+    <section class="card">
+      <div class="toolbar">
+        <h2>3. Request Middleware Logs (<code>X-Request-Id</code> &amp; Latency)</h2>
+        <button id="refreshLogsBtn" class="btn-secondary">Refresh Logs</button>
+      </div>
+      <pre id="logsOutput" class="output">Logs will appear after API requests...</pre>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
